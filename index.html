@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 12 CAPS Maths Authority | Mpho Phahlamohlaka</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:radial-gradient(circle at top,#04060c,#000);color:#fff;overflow-x:hidden;position:relative}
+canvas{position:fixed;top:0;left:0;z-index:-2}
+
+/* FORMULA LAYER */
+.formula-layer{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.45}
+.formula{position:absolute;font-size:20px;color:#ffd700;animation:floatFormula linear infinite;white-space:nowrap}
+@keyframes floatFormula{from{transform:translateY(110vh)}to{transform:translateY(-120vh)}}
+
+/* HERO */
+header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;position:relative;overflow:hidden}
+.hero-core{position:absolute;inset:-30%;background:conic-gradient(from 0deg,#ffd700,#00f0ff,#ffd700);filter:blur(200px);opacity:.22;animation:spin 25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(3rem,7vw,6rem);font-weight:800;background:linear-gradient(90deg,#00f0ff,#ffd700,#ff9f1c,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:300%}}
+.subtitle{margin-top:18px;font-size:1.3rem;max-width:920px;margin-inline:auto}
+.brand{margin-top:12px;color:#ffd700;font-size:1.05rem}
+.badge{display:inline-block;margin-bottom:18px;padding:8px 18px;border-radius:20px;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.45);font-size:.85rem}
+.cta{margin-top:44px;padding:18px 48px;border-radius:50px;font-size:1.15rem;background:linear-gradient(135deg,#ffd700,#ff9900);color:#000;border:none;cursor:pointer;box-shadow:0 0 80px rgba(255,215,0,.75);transition:.35s}
+.cta:hover{transform:scale(1.18);box-shadow:0 0 180px rgba(255,215,0,1)}
+
+/* SECTIONS */
+section{padding:140px 8vw}
+.section-title{text-align:center;font-size:3rem;margin-bottom:80px;background:linear-gradient(90deg,#ffd700,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* COUNTDOWN */
+.countdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:32px;max-width:900px;margin:0 auto}
+.time-box{background:rgba(255,255,255,.05);backdrop-filter:blur(25px);border-radius:26px;padding:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.time-box h3{font-size:3.2rem;color:#ffd700}
+.time-box span{font-size:.9rem;opacity:.85}
+
+/* HIGH-CONVERSION ENROL BUTTON */
+.enrol-btn{display:block;margin:40px auto 0 auto;padding:24px 60px;font-size:1.5rem;font-weight:800;border:none;border-radius:50px;background:linear-gradient(135deg,#ff9900,#ffd700);color:#000;cursor:pointer;box-shadow:0 0 120px rgba(255,215,0,0.8);transition:.35s;animation:blinkPulse 1.8s infinite;}
+.enrol-btn:hover{transform:scale(1.2) rotate(-2deg);box-shadow:0 0 200px rgba(255,215,0,1);}
+@keyframes blinkPulse{0%,100%{opacity:1}50%{opacity:.72}}
+
+/* TRUST */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:46px}
+.trust-card{background:rgba(255,255,255,.05);backdrop-filter:blur(30px);border-radius:34px;padding:58px;transition:.6s;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+.trust-card:hover{transform:translateY(-26px) scale(1.07)}
+
+/* PROGRESS */
+.progress{max-width:900px;margin:0 auto;display:grid;gap:34px}
+.progress label{font-size:.95rem;opacity:.85}
+.progress-bar{background:rgba(255,255,255,.12);border-radius:30px;overflow:hidden}
+.progress-fill{height:22px;width:0;background:linear-gradient(90deg,#ffd700,#00f0ff);transition:2.2s}
+
+/* DASHBOARD */
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:42px}
+.panel{background:rgba(255,255,255,.05);backdrop-filter:blur(28px);border-radius:34px;padding:46px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+.panel h4{font-size:1.4rem;margin-bottom:12px;color:#ffd700}
+.panel p{opacity:.9}
+
+/* FLOAT BUTTONS */
+.float-btn{position:fixed;right:26px;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:999;box-shadow:0 0 45px rgba(0,0,0,.7);animation:float 2.2s infinite}
+.whatsapp{bottom:26px;background:#25D366;color:#000}
+.email{bottom:108px;background:#ffd700;color:#000}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+
+/* ROCKET */
+.rocket{position:absolute;width:60px;height:120px;z-index:1;opacity:0;background-size:contain;background-repeat:no-repeat;}
+@keyframes rocketMoveUp{0%{transform:translateY(100vh) scale(0.8) rotate(0deg);opacity:0}10%{opacity:1}50%{transform:translateY(-50vh) scale(1) rotate(0deg);opacity:1}90%{opacity:1}100%{transform:translateY(0) scale(0.8) rotate(180deg);opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="mathCanvas"></canvas>
+<div class="formula-layer" id="formulaLayer"></div>
+
+<header>
+  <div class="hero-core"></div>
+  <div>
+    <span class="badge">Grade 12 CAPS Mathematics • South Africa</span>
+    <h1>Grade 12 Maths Authority</h1>
+    <p class="subtitle">Private-school grade CAPS mastery engineered for distinction-level results.</p>
+    <div class="brand">By Trecy Phahlamohlaka – CAPS Maths Specialist</div>
+    <button class="cta" onclick="scrollToSection('countdown')">Secure Final Exam Prep</button>
+  </div>
+  <div class="rocket" id="rocket" style="background-image:url('pic.png')"></div>
+</header>
+
+<section id="countdown">
+<h2 class="section-title">Countdown to Grade 12 Finals</h2>
+<div class="countdown">
+  <div class="time-box"><h3 id="days">0</h3><span>Days</span></div>
+  <div class="time-box"><h3 id="hours">0</h3><span>Hours</span></div>
+  <div class="time-box"><h3 id="minutes">0</h3><span>Minutes</span></div>
+  <div class="time-box"><h3 id="seconds">0</h3><span>Seconds</span></div>
+</div>
+<!-- HIGH-CONVERSION COURSE BUTTON -->
+<button class="enrol-btn" onclick="window.open('https://www.udemy.com/course/your-course-id','_blank')">
+📘 Enroll Now Before It's Too Late! Secure Your Grade 12 Success
+</button>
+</section>
+
+<section>
+<h2 class="section-title">Why CAPS Parents Choose This</h2>
+<div class="trust">
+  <div class="trust-card">CAPS examiner-level alignment — zero wasted effort.</div>
+  <div class="trust-card">Strategic problem-solving that unlocks hidden marks.</div>
+  <div class="trust-card">Private-school dashboards and progress tracking.</div>
+  <div class="trust-card">Elite one-on-one tutoring with measurable outcomes.</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">CAPS Progress Tracker</h2>
+<div class="progress">
+  <div><label>Algebra & Functions</label><div class="progress-bar"><div class="progress-fill" data-p="92"></div></div></div>
+  <div><label>Calculus</label><div class="progress-bar"><div class="progress-fill" data-p="88"></div></div></div>
+  <div><label>Geometry & Trigonometry</label><div class="progress-bar"><div class="progress-fill" data-p="95"></div></div></div>
+  <div><label>Probability & Statistics</label><div class="progress-bar"><div class="progress-fill" data-p="90"></div></div></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Student Performance Dashboard</h2>
+<div class="dashboard">
+  <div class="panel"><h4>Current Average</h4><p>87% and rising</p></div>
+  <div class="panel"><h4>Weak Topics</h4><p>Trigonometric identities, optimisation</p></div>
+  <div class="panel"><h4>Exam Readiness</h4><p>Final revision phase</p></div>
+  <div class="panel"><h4>Next Milestone</h4><p>Distinction threshold (75%+)</p></div>
+</div>
+</section>
+
+<div class="float-btn whatsapp" onclick="openWhatsApp()">📱</div>
+<div class="float-btn email" onclick="openEmail()">✉️</div>
+
+<footer>© 2026 Grade 12 CAPS Maths Authority • Trecy Phahlamohlaka</footer>
+
+<script>
+/* BACKGROUND PARTICLES */
+const canvas=document.getElementById('mathCanvas'),ctx=canvas.getContext('2d');let w,h;
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}addEventListener('resize',resize);resize();
+const symbols=['∫','∑','π','√','∞','Δ','θ','f(x)','x²','dy/dx'];
+const particles=Array.from({length:220},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*26+12,s:symbols[Math.floor(Math.random()*symbols.length)],vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5}));
+(function animate(){ctx.clearRect(0,0,w,h);particles.forEach(p=>{ctx.font=p.r+'px Poppins';ctx.fillStyle='rgba(255,215,0,.45)';ctx.fillText(p.s,p.x,p.y);p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1});requestAnimationFrame(animate)})();
+
+/* FORMULA STREAM */
+const formulas=['E=mc²','a²+b²=c²','f(x)=ax+b','dy/dx','∫f(x)dx','sin²θ+cos²θ=1','log(x)','Δy/Δx'];
+const layer=document.getElementById('formulaLayer');
+for(let i=0;i<36;i++){const f=document.createElement('div');f.className='formula';f.textContent=formulas[Math.floor(Math.random()*formulas.length)];f.style.left=(Math.random()*90+5)+'vw';f.style.fontSize=(16+Math.random()*18)+'px';f.style.animationDuration=(12+Math.random()*20)+'s';layer.appendChild(f)}
+
+/* ROCKET MOTION */
+const rocket=document.getElementById('rocket');
+function launchRocket(){
+  rocket.style.animation='rocketMoveUp 6s ease-in-out forwards';
+  setTimeout(()=>{rocket.style.animation='';setTimeout(launchRocket,4000)},6000);
+}
+launchRocket();
+
+/* COUNTDOWN LOGIC */
+const examDate=new Date('2026-10-01T09:00:00'); // Set your final exam date here
+function updateCountdown(){
+  const now=new Date();
+  const diff=examDate-now;
+  if(diff>0){
+    document.getElementById('days').textContent=Math.floor(diff/86400000);
+    document.getElementById('hours').textContent=Math.floor(diff/3600000)%24;
+    document.getElementById('minutes').textContent=Math.floor(diff/60000)%60;
+    document.getElementById('seconds').textContent=Math.floor(diff/1000)%60;
+  }
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* INTERACTIONS */
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function openWhatsApp(){window.open('https://wa.me/27790517255','_blank')}
+function openEmail(){window.location.href='mailto:mphophahhh@gmail.com'}
+
+/* PROGRESS ANIMATION */
+const bars=document.querySelectorAll('.progress-fill');
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.width=x.target.dataset.p+'%'}})});
+bars.forEach(b=>obs.observe(b));
+</script>
+</body>
+</html>
